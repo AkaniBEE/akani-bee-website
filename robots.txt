@@ -9,7 +9,6 @@ Sitemap: https://akanibee.co.za/sitemap.xml
 Disallow: /sendmail.php
 Disallow: /sendemailcontact.php
 Disallow: /contact-me.php
-Disallow: /download.php
 Disallow: /downloads.php
 Disallow: /includes/
 Disallow: /*.zip$

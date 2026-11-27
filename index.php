@@ -13,12 +13,19 @@
 
 <?php include 'includes/header.php'; ?>
 
+<?php
+// Hero slides live in PHP so the first frame's heading and copy are present in
+// the initial HTML. Alpine reads the same array for the rotation, so the text
+// has a single source of truth.
+$hero_slides = [
+  ['image' => 'images/main-slider/2.webp', 'title' => 'Achieve Your Ideal',      'highlight' => 'B-BBEE Level',         'text' => "Whether you're an EME, QSE, or large enterprise, our SANAS-accredited team helps you reach the B-BBEE level your business deserves. 51% Black-owned and trusted across South Africa."],
+  ['image' => 'images/main-slider/3.webp', 'title' => 'Maximise Your Scorecard', 'highlight' => 'With Expert Guidance', 'text' => "From evidence collation to full verification, we simplify the process so you can focus on growing your business. Let us handle the compliance."],
+  ['image' => 'images/main-slider/1.webp', 'title' => 'Close the Gap',           'highlight' => 'Grow Your Score',      'text' => "Our gap analysis pinpoints exactly where to improve on Enterprise Development, Supplier Development, and Skills. A clear roadmap to a better B-BBEE rating."],
+];
+?>
+
 <!-- Hero Slider Section -->
-<section x-data="{ current: 0, paused: false, slides: [
-  { image: 'images/main-slider/2.webp', title: 'Achieve Your Ideal', highlight: 'B-BBEE Level', text: 'Whether you\'re an EME, QSE, or large enterprise, our SANAS-accredited team helps you reach the B-BBEE level your business deserves. 51% Black-owned and trusted across South Africa.' },
-  { image: 'images/main-slider/3.webp', title: 'Maximise Your Scorecard', highlight: 'With Expert Guidance', text: 'From evidence collation to full verification, we simplify the process so you can focus on growing your business. Let us handle the compliance.' },
-  { image: 'images/main-slider/1.webp', title: 'Close the Gap', highlight: 'Grow Your Score', text: 'Our gap analysis pinpoints exactly where to improve on Enterprise Development, Supplier Development, and Skills. A clear roadmap to a better B-BBEE rating.' }
-] }" x-init="
+<section x-data="{ current: 0, paused: false, slides: <?= htmlspecialchars(json_encode($hero_slides), ENT_QUOTES) ?> }" x-init="
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     // Hold the first slide until the page has settled. Rotating earlier makes
     // each new slide a fresh Largest Contentful Paint candidate, which pushed
@@ -51,16 +58,16 @@
   <div class="relative z-10 h-full flex items-center">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
       <div class="max-w-2xl">
-        <template x-for="(slide, index) in slides" :key="index">
-          <div x-show="current === index" x-transition:enter="transition ease-out duration-700 delay-300" x-transition:enter-start="opacity-0 translate-y-8" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-300" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
+        <?php foreach ($hero_slides as $index => $slide): ?>
+          <div x-show="current === <?= $index ?>"<?= $index === 0 ? '' : ' x-cloak' ?> x-transition:enter="transition ease-out duration-700 delay-300" x-transition:enter-start="opacity-0 translate-y-8" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-300" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
             <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary/20 text-primary text-sm font-medium mb-6">
               <i data-lucide="award" class="w-3.5 h-3.5 mr-1.5"></i> 51% Black-Owned | SANAS Accredited
             </span>
             <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight">
-              <span x-text="slide.title"></span><br>
-              <span class="text-primary" x-text="slide.highlight"></span>
+              <?= htmlspecialchars($slide['title']) ?><br>
+              <span class="text-primary"><?= htmlspecialchars($slide['highlight']) ?></span>
             </h1>
-            <p class="mt-6 text-lg text-gray-300 leading-relaxed max-w-xl" x-text="slide.text"></p>
+            <p class="mt-6 text-lg text-gray-300 leading-relaxed max-w-xl"><?= htmlspecialchars($slide['text']) ?></p>
             <div class="mt-8 flex flex-wrap gap-4">
               <a href="contact.php" class="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white font-semibold rounded-lg shadow-lg hover:bg-primary-hover transition-all duration-200 hover:shadow-xl hover:-translate-y-0.5">
                 Get a Free Quote <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -70,7 +77,7 @@
               </a>
             </div>
           </div>
-        </template>
+        <?php endforeach; ?>
       </div>
     </div>
   </div>

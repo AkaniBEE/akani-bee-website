@@ -30,7 +30,6 @@ $downloads = [
   ['name' => 'DTI BEE Affidavit QSE-Spec', 'url' => 'https://drive.google.com/uc?export=download&id=1DKTdPyn1HOKTS40f326qJBAQ3k4CxI9X'],
   ['name' => 'Finance Affidavit EME', 'url' => 'https://drive.google.com/uc?export=download&id=12JJZVAe20cJKXpoxRuzAR4awDYfq-YqM'],
   ['name' => 'Finance Affidavit QSE', 'url' => 'https://drive.google.com/uc?export=download&id=1cwcqIH6wR6epxtf7lN4pfJTf3G7FOr48'],
-  ['name' => 'ICT EME Affidavit', 'url' => 'https://drive.google.com/uc?export=download&id=1dq2sUODHxt6AJxP5SG_hJJwQrYalo2sD'],
   ['name' => 'ICT QSE Affidavit', 'url' => 'https://drive.google.com/uc?export=download&id=1dq2sUODHxt6AJxP5SG_hJJwQrYalo2sD'],
 ];
 ?>

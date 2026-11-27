@@ -25,7 +25,6 @@ $downloads = [
   ['name' => 'SAHRC Disability Monitoring Framework and Guidelines Draft', 'url' => 'https://drive.google.com/uc?export=download&id=1huAqunuM0-imWiJ6v_hokVN1MkHXMKiL'],
   ['name' => 'Thresholds for BEE Transactions Gazette June 2017', 'url' => 'https://drive.google.com/uc?export=download&id=1KqX8OnKupg7Ss3Nbu5ypis_kMe6SgdkB'],
   ['name' => 'Explanatory Notice 1 of 2021 - Guidelines on Completion of Compliance Matrix', 'url' => 'https://drive.google.com/uc?export=download&id=14XAyRgf1i9cqn2P0_YMXJS69ufpGUXNz'],
-  ['name' => 'Explanatory Notice 2 of 2021 - Guidelines on Completion of Compliance Matrix', 'url' => 'https://drive.google.com/uc?export=download&id=14XAyRgf1i9cqn2P0_YMXJS69ufpGUXNz'],
 ];
 ?>
 

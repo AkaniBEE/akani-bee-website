@@ -215,13 +215,21 @@ document.addEventListener('DOMContentLoaded', () => lucide.createIcons());
   });
 })();
 
-// Turnstile tokens are single-use. When the browser restores this page from
-// the back/forward cache (e.g. after window.history.back() on a failed submit)
-// the rendered widget still holds a spent token, so ask it for a fresh one.
+// Turnstile tokens are single-use. A page that comes back after a rejected
+// submit still holds the spent token - from the back/forward cache, or simply
+// restored by the browser on a plain Back. The submit handler above only steps
+// in when the token field is empty, so a stale value would sail straight
+// through and be rejected again, identically, for as long as the visitor keeps
+// trying. Reset whenever a widget is still carrying a token, not just on a
+// bfcache restore.
 window.addEventListener('pageshow', (event) => {
-  if (event.persisted && window.turnstile) {
-    document.querySelectorAll('.cf-turnstile').forEach((el) => window.turnstile.reset(el));
-  }
+  if (!window.turnstile) return;
+  document.querySelectorAll('.cf-turnstile').forEach((el) => {
+    const field = el.querySelector('[name="cf-turnstile-response"]');
+    if (event.persisted || (field && field.value)) {
+      window.turnstile.reset(el);
+    }
+  });
 });
 
 // Scroll to top button visibility

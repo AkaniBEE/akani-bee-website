@@ -133,40 +133,73 @@ function form_guard_client_ip()
 }
 
 /**
- * Best-effort per-IP submission throttle.
+ * Where the per-IP throttle state for the current client is kept.
+ *
+ * @return string
+ */
+function form_guard_rate_limit_file()
+{
+    return sys_get_temp_dir() . '/akani-form-' . hash('sha256', form_guard_client_ip()) . '.json';
+}
+
+/**
+ * The recorded submission timestamps still inside the sliding window.
+ *
+ * @return int[]
+ */
+function form_guard_recent_hits()
+{
+    $file = form_guard_rate_limit_file();
+    if (!is_file($file)) {
+        return [];
+    }
+
+    $decoded = json_decode((string) @file_get_contents($file), true);
+    if (!is_array($decoded)) {
+        return [];
+    }
+
+    $now = time();
+    $hits = [];
+    foreach ($decoded as $timestamp) {
+        if (is_int($timestamp) && ($now - $timestamp) < FORM_GUARD_WINDOW_SECONDS) {
+            $hits[] = $timestamp;
+        }
+    }
+
+    return $hits;
+}
+
+/**
+ * Whether this client has already spent its submission budget.
+ *
+ * Read-only on purpose. The hit is recorded by form_guard_record_submission()
+ * only once a submission has passed every check, so a rejected attempt costs
+ * nothing. Counting rejections would let a handful of failed Turnstile
+ * challenges - an expired token and a retry, say - lock a real person out for
+ * the rest of the window, with the same opaque message each time.
+ *
+ * @return bool True when the client is over the limit.
+ */
+function form_guard_rate_limit_exceeded()
+{
+    return count(form_guard_recent_hits()) >= FORM_GUARD_MAX_SUBMISSIONS;
+}
+
+/**
+ * Record a submission that cleared every check.
  *
  * Backed by the system temp directory. On Vercel that is per serverless
  * instance rather than global, so this trims rapid bursts rather than
  * enforcing a hard global ceiling. Turnstile remains the primary control.
  *
- * @return bool True when the submission is within the limit.
+ * @return void
  */
-function form_guard_within_rate_limit()
+function form_guard_record_submission()
 {
-    $file = sys_get_temp_dir() . '/akani-form-' . hash('sha256', form_guard_client_ip()) . '.json';
-    $now = time();
-
-    $hits = [];
-    if (is_file($file)) {
-        $decoded = json_decode((string) @file_get_contents($file), true);
-        if (is_array($decoded)) {
-            // Keep only the hits still inside the sliding window.
-            foreach ($decoded as $timestamp) {
-                if (is_int($timestamp) && ($now - $timestamp) < FORM_GUARD_WINDOW_SECONDS) {
-                    $hits[] = $timestamp;
-                }
-            }
-        }
-    }
-
-    if (count($hits) >= FORM_GUARD_MAX_SUBMISSIONS) {
-        return false;
-    }
-
-    $hits[] = $now;
-    @file_put_contents($file, json_encode($hits), LOCK_EX);
-
-    return true;
+    $hits = form_guard_recent_hits();
+    $hits[] = time();
+    @file_put_contents(form_guard_rate_limit_file(), json_encode($hits), LOCK_EX);
 }
 
 /**
@@ -285,8 +318,10 @@ function form_guard_passes()
         return false;
     }
 
-    // 2. Throttle.
-    if (!form_guard_within_rate_limit()) {
+    // 2. Throttle. Only checked here; the hit is recorded further down, once
+    //    the submission has cleared everything, so a rejected attempt does not
+    //    eat into the budget of the person making it.
+    if (form_guard_rate_limit_exceeded()) {
         error_log('Form guard: rate limit hit for ' . form_guard_client_ip());
         return false;
     }
@@ -295,10 +330,17 @@ function form_guard_passes()
     //    misconfigured environment degrades instead of blocking every form.
     if (!turnstile_enabled()) {
         error_log('Form guard: TURNSTILE_SITE_KEY / TURNSTILE_SECRET_KEY are not configured; Turnstile check skipped.');
+        form_guard_record_submission();
         return true;
     }
 
-    return turnstile_verify(trim((string) ($_POST['cf-turnstile-response'] ?? '')));
+    if (!turnstile_verify(trim((string) ($_POST['cf-turnstile-response'] ?? '')))) {
+        return false;
+    }
+
+    form_guard_record_submission();
+
+    return true;
 }
 
 /**

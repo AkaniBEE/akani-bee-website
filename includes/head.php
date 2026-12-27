@@ -13,6 +13,8 @@
   $canonical_suffix = ($canonical_path === 'index.php') ? '' : $canonical_path;
 ?>
 <link rel="canonical" href="https://akanibee.co.za/<?= htmlspecialchars($canonical_suffix, ENT_QUOTES, 'UTF-8') ?>">
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="dns-prefetch" href="https://unpkg.com">
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
@@ -25,9 +27,13 @@
 <meta property="og:site_name" content="Akani BEE Ratings">
 <meta property="og:locale" content="en_ZA">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://akanibee.co.za/images/logo.png">
+<meta property="og:image" content="https://akanibee.co.za/images/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Akani BEE Ratings - SANAS-accredited B-BBEE verification agency">
 <!-- Twitter Card -->
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://akanibee.co.za/images/og-card.png">
 <!-- Organization Schema (site-wide) -->
 <script type="application/ld+json">
 {
@@ -37,8 +43,8 @@
   "name": "Akani BEE Ratings (Pty) Ltd",
   "alternateName": ["Akani BEE Ratings", "Akani", "Akani BEE", "AkaniBEE"],
   "url": "https://akanibee.co.za",
-  "logo": "https://akanibee.co.za/images/logo.png",
-  "image": "https://akanibee.co.za/images/logo.png",
+  "logo": "https://akanibee.co.za/logo.png",
+  "image": "https://akanibee.co.za/images/og-card.png",
   "description": "SANAS-accredited B-BBEE verification agency in Sandton, Johannesburg providing BEE certificates, compliance services, evidence collation, gap analysis, and BEE training across South Africa.",
   "telephone": ["+27834591583", "+27786204360"],
   "email": "info@akanibee.co.za",

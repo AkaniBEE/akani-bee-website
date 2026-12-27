@@ -63,10 +63,11 @@ $hero_slides = [
             <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary/20 text-primary text-sm font-medium mb-6">
               <i data-lucide="award" class="w-3.5 h-3.5 mr-1.5"></i> 51% Black-Owned | SANAS Accredited
             </span>
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight">
+            <?php $heading_tag = $index === 0 ? 'h1' : 'h2'; ?>
+            <<?= $heading_tag ?> class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight">
               <?= htmlspecialchars($slide['title']) ?><br>
               <span class="text-primary"><?= htmlspecialchars($slide['highlight']) ?></span>
-            </h1>
+            </<?= $heading_tag ?>>
             <p class="mt-6 text-lg text-gray-300 leading-relaxed max-w-xl"><?= htmlspecialchars($slide['text']) ?></p>
             <div class="mt-8 flex flex-wrap gap-4">
               <a href="contact.php" class="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white font-semibold rounded-lg shadow-lg hover:bg-primary-hover transition-all duration-200 hover:shadow-xl hover:-translate-y-0.5">

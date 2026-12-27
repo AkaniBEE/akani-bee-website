@@ -21,9 +21,13 @@ if(isset($_GET['file']) && !empty($_GET['file'])) {
         readfile($fullPath);
         exit;
     } else {
+        http_response_code(404);
+        header('X-Robots-Tag: noindex, nofollow');
         echo "File not found.";
     }
 } else {
+    http_response_code(404);
+    header('X-Robots-Tag: noindex, nofollow');
     echo "No file specified.";
 }
 ?>

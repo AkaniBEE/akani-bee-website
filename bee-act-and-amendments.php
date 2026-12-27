@@ -21,9 +21,9 @@ $hero_bg = 'images/background/bee-information.webp';
 include 'includes/page-hero.php';
 
 $downloads = [
-  ['name' => 'BEE Act Gazette', 'url' => 'https://drive.google.com/uc?export=download&id=1Dcxpmq2oRD3Mw5LN6uIXrbgidKcC6BXI'],
-  ['name' => 'BEE Commissioner Practice Guide', 'url' => 'https://drive.google.com/uc?export=download&id=11jJCYqIYM0NCyIgu024fykTrTJx7u-GT'],
-  ['name' => 'Verification Manual', 'url' => 'https://drive.google.com/uc?export=download&id=1tBBa3uZtdUZLhc3q7JkCQ5k80swElrGV'],
+  ['name' => 'BEE Act Gazette', 'url' => 'downloads/beeinformation/b-bbee-act-gazette-25899-2003.pdf'],
+  ['name' => 'BEE Commissioner Practice Guide', 'url' => 'downloads/beeinformation/b-bbee-commission-practice-guide-01-of-2023.pdf'],
+  ['name' => 'Verification Manual', 'url' => 'downloads/beeinformation/b-bbee-verification-manual-2008.pdf'],
 ];
 ?>
 
@@ -38,7 +38,7 @@ $downloads = [
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-4xl mx-auto">
       <?php foreach ($downloads as $dl): ?>
-      <a href="<?= $dl['url'] ?>" class="group flex items-center gap-3 p-5 rounded-xl border border-border bg-white hover:border-primary/30 hover:shadow-lg transition-all duration-300">
+      <a href="<?= htmlspecialchars($dl['url'], ENT_QUOTES) ?>" download class="group flex items-center gap-3 p-5 rounded-xl border border-border bg-white hover:border-primary/30 hover:shadow-lg transition-all duration-300">
         <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0 group-hover:bg-primary transition-colors">
           <i data-lucide="download" class="w-6 h-6 text-primary group-hover:text-white transition-colors"></i>
         </div>

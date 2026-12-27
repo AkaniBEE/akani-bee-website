@@ -30,6 +30,7 @@ $downloads = [
   ['name' => 'DTI BEE Affidavit QSE-Spec', 'url' => 'https://drive.google.com/uc?export=download&id=1DKTdPyn1HOKTS40f326qJBAQ3k4CxI9X'],
   ['name' => 'Finance Affidavit EME', 'url' => 'https://drive.google.com/uc?export=download&id=12JJZVAe20cJKXpoxRuzAR4awDYfq-YqM'],
   ['name' => 'Finance Affidavit QSE', 'url' => 'https://drive.google.com/uc?export=download&id=1cwcqIH6wR6epxtf7lN4pfJTf3G7FOr48'],
+  ['name' => 'ICT EME Affidavit', 'url' => 'downloads/beeinformation/ict-eme-affidavit-template.pdf'],
   ['name' => 'ICT QSE Affidavit', 'url' => 'https://drive.google.com/uc?export=download&id=1dq2sUODHxt6AJxP5SG_hJJwQrYalo2sD'],
 ];
 ?>
@@ -45,7 +46,7 @@ $downloads = [
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
       <?php foreach ($downloads as $dl): ?>
-      <a href="<?= $dl['url'] ?>" class="group flex items-center gap-3 p-4 rounded-xl border border-border bg-white hover:border-primary/30 hover:shadow-lg transition-all duration-300">
+      <a href="<?= htmlspecialchars($dl['url'], ENT_QUOTES, 'UTF-8') ?>" download class="group flex items-center gap-3 p-4 rounded-xl border border-border bg-white hover:border-primary/30 hover:shadow-lg transition-all duration-300">
         <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0 group-hover:bg-primary transition-colors">
           <i data-lucide="download" class="w-5 h-5 text-primary group-hover:text-white transition-colors"></i>
         </div>

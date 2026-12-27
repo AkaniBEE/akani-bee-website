@@ -43,6 +43,11 @@
       "headers": { "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800" },
       "continue": true
     },
+    {
+      "src": "/services\\.php",
+      "status": 301,
+      "headers": { "Location": "/what-we-offer.php" }
+    },
     { "src": "/", "dest": "/api/index.php" },
     { "handle": "filesystem" },
     { "src": "/(.*)\\.php$", "dest": "/api/index.php" }

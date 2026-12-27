@@ -70,13 +70,12 @@ $cp = $current_page !== basename($_SERVER['PHP_SELF']) ? $current_page : $curren
 
         <!-- Services Dropdown -->
         <div x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" @keydown.escape.prevent="open = false" @focusout="if (!$el.contains($event.relatedTarget)) open = false" class="relative">
-          <button @click="open = !open" @keydown.enter.prevent="open = !open" @keydown.space.prevent="open = !open" aria-haspopup="true" :aria-expanded="open" class="px-3 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-1 <?= isDropdownActive(['what-we-offer','our-process','services'], $cp) ?>">
+          <button @click="open = !open" @keydown.enter.prevent="open = !open" @keydown.space.prevent="open = !open" aria-haspopup="true" :aria-expanded="open" class="px-3 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-1 <?= isDropdownActive(['what-we-offer','our-process'], $cp) ?>">
             Services <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform" :class="open && 'rotate-180'"></i>
           </button>
           <div x-show="open" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-1" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150" class="absolute left-0 mt-1 w-56 rounded-xl border border-border bg-white shadow-xl p-1.5">
             <a href="what-we-offer.php" class="block px-3 py-2 rounded-lg text-sm hover:bg-muted transition-colors">What We Offer</a>
             <a href="our-process.php" class="block px-3 py-2 rounded-lg text-sm hover:bg-muted transition-colors">Our Process</a>
-            <a href="services.php" class="block px-3 py-2 rounded-lg text-sm hover:bg-muted transition-colors">All Services</a>
           </div>
         </div>
 
@@ -139,7 +138,6 @@ $cp = $current_page !== basename($_SERVER['PHP_SELF']) ? $current_page : $curren
         <div x-show="open" x-cloak class="pl-4 space-y-1 mt-1">
           <a href="what-we-offer.php" class="block px-4 py-2 rounded-lg text-sm text-muted-foreground hover:bg-muted transition-colors">What We Offer</a>
           <a href="our-process.php" class="block px-4 py-2 rounded-lg text-sm text-muted-foreground hover:bg-muted transition-colors">Our Process</a>
-          <a href="services.php" class="block px-4 py-2 rounded-lg text-sm text-muted-foreground hover:bg-muted transition-colors">All Services</a>
         </div>
       </div>
 

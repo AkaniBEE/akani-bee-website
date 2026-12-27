@@ -5,8 +5,8 @@
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="geo.region" content="ZA-GT">
 <meta name="geo.placename" content="Sandton, Johannesburg">
-<meta name="geo.position" content="-26.0367;28.0611">
-<meta name="ICBM" content="-26.0367, 28.0611">
+<meta name="geo.position" content="-26.030685;28.065414">
+<meta name="ICBM" content="-26.030685, 28.065414">
 <?php
   require_once __DIR__ . '/form-guard.php';
   $canonical_path = basename($_SERVER['SCRIPT_NAME'] ?? 'index.php');
@@ -55,16 +55,16 @@
   },
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Suite 002, Ground Floor, Block A, 11 Naivasha Street",
+    "streetAddress": "Suite 002, Ground Floor, Block A, 11 Naivasha Rd",
     "addressLocality": "Sunninghill",
     "addressRegion": "Gauteng",
-    "postalCode": "2191",
+    "postalCode": "2157",
     "addressCountry": "ZA"
   },
   "geo": {
     "@type": "GeoCoordinates",
-    "latitude": -26.0367,
-    "longitude": 28.0611
+    "latitude": -26.030685,
+    "longitude": 28.065414
   },
   "sameAs": [
     "https://www.linkedin.com/company/akani-bee-ratings"

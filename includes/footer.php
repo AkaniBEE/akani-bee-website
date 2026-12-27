@@ -46,7 +46,7 @@
             <div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0 mt-0.5">
               <i data-lucide="map-pin" class="w-4 h-4 text-primary"></i>
             </div>
-            <div class="text-sm text-gray-400 leading-relaxed">Suite 002, Ground Floor, Block A<br>11 Naivasha Street<br>Sunninghill, Sandton 2191</div>
+            <div class="text-sm text-gray-400 leading-relaxed">Suite 002, Ground Floor, Block A<br>11 Naivasha Rd<br>Sunninghill, Sandton 2157</div>
           </li>
           <li class="flex items-start gap-3">
             <div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0">

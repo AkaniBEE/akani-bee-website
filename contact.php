@@ -100,7 +100,7 @@ include 'includes/page-hero.php';
             </div>
             <div>
               <h3 class="font-semibold text-secondary">Our Office</h3>
-              <p class="mt-1 text-sm text-muted-foreground leading-relaxed">Suite 002, Ground Floor, Block A<br>11 Naivasha Street, Sunninghill<br>Sandton 2191</p>
+              <p class="mt-1 text-sm text-muted-foreground leading-relaxed">Suite 002, Ground Floor, Block A<br>11 Naivasha Rd, Sunninghill<br>Sandton 2157</p>
             </div>
           </a>
 
